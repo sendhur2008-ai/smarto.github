@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OHMIES Login | Smart IoT Monitoring</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <!-- Futuristic Animated Background Spaces -->
+    <div class="background-animation">
+        <div class="glow-line line-1"></div>
+        <div class="glow-line line-2"></div>
+        <div class="glow-line line-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Stylish Error Popup Box -->
+    <div class="error-popup" id="errorPopup">
+        <div class="popup-content">
+            <span class="popup-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <div class="popup-text">
+                <h3>Access Denied</h3>
+                <p>Incorrect Email, Mobile Number, or Password.<br>Please try again.</p>
+            </div>
+            <button class="close-popup" onclick="closePopup()">&times;</button>
+        </div>
+    </div>
+
+    <!-- Center Login Panel -->
+    <div class="login-container">
+        <!-- Team Branding -->
+        <div class="logo-section">
+            <div class="logo-container">
+                <span class="logo-text shine-effect pulse-anim">OHMIES ⚡</span>
+                <div class="logo-icons">
+                    <i class="fa-solid fa-wifi signal-waves"></i>
+                </div>
+            </div>
+            <p class="tagline">Smart Storage Monitoring System</p>
+        </div>
+
+        <!-- Glassmorphism Card -->
+        <div class="glass-card login-card">
+            <!-- Mode Switch Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('email')" id="tabEmail">Login with Email</button>
+                <button class="tab-btn" onclick="switchTab('mobile')" id="tabMobile">Login with Mobile Number</button>
+            </div>
+
+            <!-- Email Login Form -->
+            <form id="emailForm" class="login-form active" onsubmit="handleLogin(event, 'email')">
+                <div class="input-group">
+                    <span class="input-icon">📧</span>
+                    <input type="email" id="emailInput" placeholder="Email ID" required>
+                    <div class="focus-border"></div>
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="emailPassword" placeholder="Password" required>
+                    <span class="password-toggle" onclick="togglePassword('emailPassword', this)"><i class="fa-regular fa-eye"></i></span>
+                    <div class="focus-border"></div>
+                </div>
+                <button type="submit" class="neon-btn">
+                    <span class="btn-text">Authenticate System</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <!-- Mobile Login Form -->
+            <form id="mobileForm" class="login-form" onsubmit="handleLogin(event, 'mobile')">
+                <div class="input-group">
+                    <span class="input-icon">📱</span>
+                    <input type="tel" id="mobileInput" placeholder="Mobile Number" required>
+                    <div class="focus-border"></div>
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="mobilePassword" placeholder="Password" required>
+                    <span class="password-toggle" onclick="togglePassword('mobilePassword', this)"><i class="fa-regular fa-eye"></i></span>
+                    <div class="focus-border"></div>
+                </div>
+                <button type="submit" class="neon-btn">
+                    <span class="btn-text">Authenticate System</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="footer-text">
+            Powered by Team OHMIES | Smart IoT Monitoring
+        </div>
+    </div>
+
+    <!-- Javascript -->
+    <script src="login.js"></script>
+</body>
+</html>

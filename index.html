@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OHMIES ⚡ | Smart Agriculture Control Panel</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Horizontal Navigation Bar -->
+    <header class="top-nav-bar glass-nav">
+        <div class="logo-container ohmies-logo">
+            <span class="logo-text shine-effect">OHMIES</span>
+            <div class="logo-icons">
+                <i class="fa-solid fa-bolt bolt-icon"></i>
+                <i class="fa-solid fa-wifi signal-waves"></i>
+            </div>
+        </div>
+        
+        <nav class="horizontal-nav">
+            <a href="#" class="nav-item active" data-target="dashboard">
+                <i class="fa-solid fa-house"></i> <span data-i18n="nav_dashboard">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-target="analytics">
+                <i class="fa-solid fa-chart-line"></i> <span data-i18n="nav_analytics">Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-target="alerts">
+                <i class="fa-solid fa-bell"></i> <span data-i18n="nav_alerts">Alerts</span>
+            </a>
+            <a href="#" class="nav-item" data-target="controls">
+                <i class="fa-solid fa-sliders"></i> <span data-i18n="nav_controls">Control Centre</span>
+            </a>
+            <a href="#" class="nav-item" data-target="storage">
+                <i class="fa-solid fa-sd-card"></i> <span data-i18n="nav_storage">Storage</span>
+            </a>
+            <a href="#" class="nav-item" data-target="ai">
+                <i class="fa-solid fa-brain"></i> <span data-i18n="nav_ai">AI Insights</span>
+            </a>
+            <a href="#" class="nav-item" data-target="settings">
+                <i class="fa-solid fa-gear"></i> <span data-i18n="nav_settings">Settings</span>
+            </a>
+        </nav>
+
+        <div class="header-tools">
+            <div id="connection-status" class="glass-btn flex-between gap-2" style="background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.4); color: var(--accent-red); margin-right: 15px; font-weight: 800;">
+                <i id="conn-icon" class="fa-solid fa-wifi"></i> <span id="conn-text">Disconnected</span>
+            </div>
+            <div class="lang-selector glass-btn">
+                <i class="fa-solid fa-globe"></i>
+                <select id="langSwitch">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+            </div>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=00ff88&color=000&bold=true" alt="User">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Content -->
+    <main class="main-content">
+        
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <div id="view-dashboard" class="view-section active">
+            <header class="section-header">
+                <h1 data-i18n="warehouse_title">Warehouse 1 – Main Storage</h1>
+                <p data-i18n="live_overview">Live system monitoring and energy distribution</p>
+            </header>
+
+            <!-- Environment Sensor Cards -->
+            <section class="sensor-cards">
+                <div class="glass-card stat-card">
+                    <div class="card-head">
+                        <span data-i18n="temp">Temperature</span>
+                        <div class="icon-box orange"><i class="fa-solid fa-temperature-half"></i></div>
+                    </div>
+                    <div class="card-val"><span id="dash-temp">24.2</span><span style="font-size: 18px; margin-left: 5px;">°C</span></div>
+                    <div class="card-foot"><i id="dash-temp-icon" class="fa-solid fa-circle-check"></i> <span id="dash-temp-status" data-i18n="opt_temp">Normal</span></div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="card-head">
+                        <span data-i18n="hum">Humidity</span>
+                        <div class="icon-box blue"><i class="fa-solid fa-droplet"></i></div>
+                    </div>
+                    <div class="card-val"><span id="dash-hum">66</span><span style="font-size: 18px; margin-left: 5px;">%</span></div>
+                    <div class="card-foot"><i class="fa-solid fa-circle-check"></i> <span data-i18n="opt_hum">Optimal: 60–70%</span></div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="card-head">
+                        <span data-i18n="gas">Spoilage Gas</span>
+                        <div class="icon-box green"><i class="fa-solid fa-wind"></i></div>
+                    </div>
+                    <div class="card-val">90<span> PPM</span></div>
+                    <div class="card-foot"><i class="fa-solid fa-circle-check"></i> <span data-i18n="opt_gas">Safe: &lt; 300 PPM</span></div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="card-head">
+                        <span data-i18n="vent">Ventilation</span>
+                        <div class="icon-box glow-green"><i id="dash-fan-icon" class="fa-solid fa-fan fa-spin"></i></div>
+                    </div>
+                    <div class="card-val status-on" id="dash-fan-status">ON</div>
+                    <div class="card-foot"><span class="dot green-glow"></span> <span data-i18n="sys_active">System Active</span></div>
+                </div>
+            </section>
+
+            <!-- Large Panel: Battery & Solar -->
+            <section class="power-panel-wrapper mt-4">
+                <div class="glass-card power-card feature-card">
+                    <div class="power-header">
+                        <h2 data-i18n="power_monitor"><i class="fa-solid fa-charging-station text-neon"></i> Power Monitoring System</h2>
+                        <div class="energy-status-badge text-neon" id="main-power-status"><i class="fa-solid fa-sun fa-spin-slow"></i> <span style="font-weight: 800;">Solar Panel is Charging</span></div>
+                    </div>
+                    
+                    <div class="power-content-grid">
+                        <!-- Battery Info -->
+                        <div class="battery-info-col">
+                            <h3 data-i18n="battery_status">Battery Status</h3>
+                            <div class="power-stats">
+                                <p><span class="label">Capacity:</span> <span class="val text-neon text-large">78%</span></p>
+                                <p><span class="label">Est. Runtime:</span> <span class="val">6 hours</span></p>
+                                <p><span class="label">Voltage:</span> <span class="val">12.4 V</span></p>
+                            </div>
+                            
+                            <!-- Large Animated Battery Graphic -->
+                            <div class="giant-battery">
+                                <div class="battery-cap"></div>
+                                <div class="battery-body">
+                                    <div class="battery-fill" style="height: 78%;">
+                                        <div class="battery-waves"></div>
+                                    </div>
+                                    <span class="battery-text-overlay">78%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Solar Info -->
+                        <div class="solar-info-col">
+                            <h3 data-i18n="solar_status">Solar System Status</h3>
+                            <div class="power-stats">
+                                <p><span class="label">Efficiency:</span> <span class="val text-yellow">85%</span></p>
+                                <p><span class="label">Output Power:</span> <span class="val">420 W</span></p>
+                                <p><span class="label">Grid Status:</span> <span class="val">Disconnected</span></p>
+                            </div>
+                            <!-- Solar Visualizer -->
+                            <div class="solar-visualizer">
+                                <div class="sun-glow">
+                                    <i class="fa-solid fa-sun fa-spin-slow text-yellow"></i>
+                                </div>
+                                <div class="energy-flow">
+                                    <i class="fa-solid fa-angles-right shift-right"></i>
+                                    <i class="fa-solid fa-angles-right shift-right"></i>
+                                    <i class="fa-solid fa-angles-right shift-right"></i>
+                                </div>
+                                <div class="panel-icon">
+                                    <i class="fa-solid fa-solar-panel"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ANALYTICS VIEW ================= -->
+        <div id="view-analytics" class="view-section hidden">
+            <header class="section-header">
+                <h1 data-i18n="nav_analytics">Analytics Dashboard</h1>
+                <p>Detailed historical telemetry and environmental trends</p>
+            </header>
+            <div class="charts-grid">
+                <div class="glass-card chart-container">
+                    <h2 class="chart-title" data-i18n="env_trends">Environment Trends</h2>
+                    <div class="canvas-wrapper"><canvas id="envTrendsChart"></canvas></div>
+                </div>
+                <div class="glass-card chart-container">
+                    <h2 class="chart-title" data-i18n="gas_conc">Gas Concentration</h2>
+                    <div class="canvas-wrapper"><canvas id="gasChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ALERTS VIEW ================= -->
+        <div id="view-alerts" class="view-section hidden">
+            <header class="section-header">
+                <h1 data-i18n="nav_alerts">Alert Management Centre</h1>
+                <p>System warnings and historical resolution data</p>
+            </header>
+            
+            <div class="alerts-grid-large">
+                <!-- Recent Alerts -->
+                <div class="recent-alerts-panel glass-card">
+                    <h2 class="mb-4"><i class="fa-solid fa-triangle-exclamation"></i> Recent Alerts</h2>
+                    
+                    <div class="lg-alert-card critical">
+                        <div class="lg-alert-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                        <div class="lg-alert-details">
+                            <h4>Temperature Critical (32°C)</h4>
+                            <span class="alert-time">Today, 02:15 PM</span>
+                            <span class="resolution">Resolution: Cooling activated manually</span>
+                        </div>
+                        <div class="lg-alert-status bg-red">🔴 Critical</div>
+                    </div>
+
+                    <div class="lg-alert-card warning">
+                        <div class="lg-alert-icon"><i class="fa-solid fa-wind"></i></div>
+                        <div class="lg-alert-details">
+                            <h4>Gas Level High (310 PPM)</h4>
+                            <span class="alert-time">Today, 12:45 PM</span>
+                            <span class="resolution">Resolution: Resolved Automatically</span>
+                        </div>
+                        <div class="lg-alert-status bg-yellow">🟡 Warning</div>
+                    </div>
+
+                    <div class="lg-alert-card resolved">
+                        <div class="lg-alert-icon"><i class="fa-solid fa-battery-quarter"></i></div>
+                        <div class="lg-alert-details">
+                            <h4>Battery Low (15%)</h4>
+                            <span class="alert-time">Yesterday, 18:30 PM</span>
+                            <span class="resolution">Resolution: Solar tracking restored</span>
+                        </div>
+                        <div class="lg-alert-status bg-green">🟢 Resolved</div>
+                    </div>
+                </div>
+
+                <!-- Last 7 Days Activity -->
+                <div class="alert-history-panel glass-card">
+                    <h2 class="mb-4"><i class="fa-solid fa-calendar-week"></i> Last 7 Days Activity</h2>
+                    <div class="canvas-wrapper h-300">
+                        <canvas id="alertHistoryChart"></canvas>
+                    </div>
+                    <div class="alert-stats-flex mt-4">
+                        <div class="stat-box">
+                            <h5>Total Alerts</h5>
+                            <span class="text-large text-primary">24</span>
+                        </div>
+                        <div class="stat-box">
+                            <h5>Resolved Auto</h5>
+                            <span class="text-large text-neon">18</span>
+                        </div>
+                        <div class="stat-box">
+                            <h5>Resolved Manual</h5>
+                            <span class="text-large text-yellow">6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CONTROL CENTRE VIEW ================= -->
+        <div id="view-controls" class="view-section hidden">
+            <header class="section-header">
+                <h1 data-i18n="nav_controls">Control Centre</h1>
+                <p>Interactive command module for warehouse hardware</p>
+            </header>
+
+            <div class="control-room-grid">
+                <!-- Device: Exhaust Fan -->
+                <div class="glass-card big-device-card device-bg-fan" id="ctrl-fan-card">
+                    <div class="device-header-blur">
+                        <h3><i class="fa-solid fa-fan text-neon"></i> Exhaust Fan</h3>
+                        <label class="power-toggle-wrapper">
+                            <input type="checkbox" id="toggle-fan" checked>
+                            <div class="super-toggle"><i class="fa-solid fa-power-off"></i></div>
+                        </label>
+                    </div>
+                    <div class="device-illustration my-auto">
+                        <i class="fa-solid fa-fan lg-fan-icon fa-spin active-glow-green" id="ctrl-fan-icon"></i>
+                    </div>
+                    <div class="device-footer-blur">
+                        <div class="speed-indicator">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <div class="speed-bar"><div class="speed-fill" style="width: 80%;"></div></div>
+                            <span class="text-neon" style="font-weight: 800;">80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device: Incandescent Bulb -->
+                <div class="glass-card big-device-card device-bg-bulb" id="ctrl-bulb-card">
+                    <div class="device-header-blur">
+                        <h3><i class="fa-solid fa-lightbulb text-yellow"></i> Heating Bulb</h3>
+                        <label class="power-toggle-wrapper">
+                            <input type="checkbox" id="toggle-bulb">
+                            <div class="super-toggle"><i class="fa-solid fa-power-off"></i></div>
+                        </label>
+                    </div>
+                    <div class="device-illustration bulb-container my-auto">
+                        <i class="fa-solid fa-lightbulb lg-bulb-icon icon-off" id="ctrl-bulb-icon"></i>
+                        <div class="light-rays hidden" id="bulb-rays"></div>
+                    </div>
+                    <div class="device-footer-blur text-center">
+                        <div class="status-badge" id="bulb-status-text"><i class="fa-solid fa-temperature-arrow-down"></i> Heating element inactive</div>
+                    </div>
+                </div>
+
+                <!-- Power Supply Switch -->
+                <div class="glass-card big-device-card power-switch-card">
+                    <div class="device-header">
+                        <h3>Power Source</h3>
+                        <i class="fa-solid fa-plug-circle-bolt text-blue title-icon"></i>
+                    </div>
+                    <div class="power-toggle-illustration">
+                        <div class="active-power-display">
+                            <i id="active-pwr-icon" class="fa-solid fa-solar-panel text-neon bounce-anim"></i>
+                            <h2 id="active-pwr-text" class="text-neon">Solar Power Active</h2>
+                        </div>
+                    </div>
+                    <div class="power-btn-group full-width">
+                        <button class="power-btn active" id="btn-solar"><i class="fa-solid fa-solar-panel"></i> Solar System</button>
+                        <button class="power-btn" id="btn-battery"><i class="fa-solid fa-battery-half"></i> Battery Backup</button>
+                    </div>
+                </div>
+
+                <!-- Technology Info Panel -->
+                <div class="glass-card tech-info-card lg-guide-panel">
+                    <div class="guide-header-banner">
+                        <i class="fa-regular fa-map bg-icon"></i>
+                        <div class="banner-content">
+                            <h3><i class="fa-solid fa-circle-info text-blue pulse-anim"></i> Master Storage Control Guide</h3>
+                            <p>Critical instructions for maintaining optimal onion preservation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-grid">
+                        <div class="info-module">
+                            <h4><i class="fa-solid fa-gears"></i> System Core Limits</h4>
+                            <div class="limits-container">
+                                <div class="limit-box limit-temp">
+                                    <i class="fa-solid fa-temperature-half"></i>
+                                    <div>
+                                        <span class="limit-title">Temperature</span>
+                                        <span class="limit-val">20°C &ndash; 30°C</span>
+                                    </div>
+                                </div>
+                                <div class="limit-box limit-hum">
+                                    <i class="fa-solid fa-droplet"></i>
+                                    <div>
+                                        <span class="limit-title">Humidity</span>
+                                        <span class="limit-val">60% &ndash; 70%</span>
+                                    </div>
+                                </div>
+                                <div class="limit-box limit-gas">
+                                    <i class="fa-solid fa-wind"></i>
+                                    <div>
+                                        <span class="limit-title">Gas Concentration</span>
+                                        <span class="limit-val">Max 300 PPM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-module">
+                            <h4><i class="fa-solid fa-hand-pointer"></i> Manual Action Triggers</h4>
+                            <div class="action-triggers-wrapper">
+                                <div class="trigger-card">
+                                    <div class="trigger-condition">
+                                        <i class="fa-solid fa-cloud-showers-water text-blue"></i>
+                                        <span>If humidity > 70%</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right-long trigger-arrow"></i>
+                                    <div class="trigger-action text-neon font-bold">
+                                        <i class="fa-solid fa-fan fa-spin-slow"></i> Activate Exhaust Fan
+                                    </div>
+                                </div>
+                                
+                                <div class="trigger-card">
+                                    <div class="trigger-condition">
+                                        <i class="fa-solid fa-smog text-orange"></i>
+                                        <span>If gas levels spike</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right-long trigger-arrow"></i>
+                                    <div class="trigger-action text-neon font-bold">
+                                        <i class="fa-solid fa-wind"></i> Maximize Ventilation
+                                    </div>
+                                </div>
+
+                                <div class="trigger-card">
+                                    <div class="trigger-condition">
+                                        <i class="fa-solid fa-snowflake text-primary"></i>
+                                        <span>If temperature drops</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right-long trigger-arrow"></i>
+                                    <div class="trigger-action text-yellow font-bold">
+                                        <i class="fa-solid fa-lightbulb"></i> Use Incandescent Bulb
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STORAGE VIEW ================= -->
+        <div id="view-storage" class="view-section hidden">
+            <header class="section-header">
+                <h1 data-i18n="nav_storage">Storage Management (SD Card)</h1>
+                <p>Local backup capacity and historical event logs</p>
+            </header>
+
+            <div class="storage-grid">
+                <!-- Circular Graph -->
+                <div class="glass-card sd-card-panel">
+                    <h2><i class="fa-solid fa-microchip"></i> SD Card Status</h2>
+                    <div class="circular-chart-wrapper lg-chart mt-4">
+                        <canvas id="sdCardChart"></canvas>
+                        <div class="chart-center-text">
+                            <h2 class="text-neon">45%</h2>
+                            <span>Used</span>
+                        </div>
+                    </div>
+                    <div class="sd-stats-grid mt-4">
+                        <div class="sd-stat"><span>Total</span> <strong>64 GB</strong></div>
+                        <div class="sd-stat"><span>Used</span> <strong>28.8 GB</strong></div>
+                        <div class="sd-stat border-0"><span>Free</span> <strong>35.2 GB</strong></div>
+                    </div>
+                </div>
+
+                <!-- Calendar & Logs -->
+                <div class="glass-card logs-panel">
+                    <div class="flex-between mb-4">
+                        <h2><i class="fa-solid fa-list-check"></i> Historical Activity Viewer</h2>
+                        <div class="creative-calendar-picker">
+                            <i class="fa-regular fa-calendar-days calendar-icon"></i>
+                            <input type="date" value="2026-03-21">
+                        </div>
+                    </div>
+                    
+                    <div class="history-timeline">
+                        <div class="tl-item">
+                            <div class="tl-time">10:20 AM</div>
+                            <div class="tl-content text-neon">Humidity normalized to 65%</div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">10:12 AM</div>
+                            <div class="tl-content">Exhaust fan activated automatically</div>
+                        </div>
+                        <div class="tl-item warning">
+                            <div class="tl-time">10:10 AM</div>
+                            <div class="tl-content">Humidity exceeded safe limit (72%)</div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">08:00 AM</div>
+                            <div class="tl-content">System boot & daily diagnostic passed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= AI INSIGHTS VIEW ================= -->
+        <div id="view-ai" class="view-section hidden">
+            <header class="section-header">
+                <h1 data-i18n="nav_ai">AI Insights Panel</h1>
+                <p>Intelligent recommendations and predictive analysis</p>
+            </header>
+
+            <div class="ai-grid-large">
+                <div class="glass-card ai-assistant-card">
+                    <div class="ai-brain-graphic">
+                        <i class="fa-solid fa-brain pulsating-brain"></i>
+                        <h2>Smart AI Assistant</h2>
+                        <p class="ai-status">Monitoring continuously...</p>
+                    </div>
+                    
+                    <div class="ai-suggestions-list mt-4">
+                        <div class="ai-suggestion-item">
+                            <div class="ai-icon-circle blue"><i class="fa-solid fa-droplet"></i></div>
+                            <p><b>Humidity slightly high</b> – Suggestion: Increase ventilation speed to 80%.</p>
+                        </div>
+                        <div class="ai-suggestion-item">
+                            <div class="ai-icon-circle orange"><i class="fa-solid fa-wind"></i></div>
+                            <p><b>Gas level rising</b> – Action: Activate exhaust fan immediately.</p>
+                        </div>
+                        <div class="ai-suggestion-item">
+                            <div class="ai-icon-circle green"><i class="fa-solid fa-temperature-half"></i></div>
+                            <p><b>Temperature stable (24.2°C)</b> – Status: Onion storage conditions are optimal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card best-practices-card">
+                    <h2><i class="fa-solid fa-book-open"></i> Onion Storage Best Practices</h2>
+                    <div class="practices-content mt-4">
+                        <div class="practice-item">
+                            <h3><i class="fa-solid fa-temperature-arrow-down text-blue"></i> Curing Process</h3>
+                            <p>Before long-term storage, onions must be properly cured at 25-30°C to dry the neck and outer scales.</p>
+                        </div>
+                        <div class="practice-item mt-3">
+                            <h3><i class="fa-solid fa-snowflake text-blue"></i> Temperature Management</h3>
+                            <p>Store between 0°C - 4°C for long term, or 20°C - 30°C for short term. Avoid 5°C - 15°C as this promotes sprouting rapidly.</p>
+                        </div>
+                        <div class="practice-item mt-3">
+                            <h3><i class="fa-solid fa-fan text-green"></i> Constant Airflow</h3>
+                            <p>Maintain consistent airflow to remove field heat and respiration moisture. Dead zones lead to rapid bacterial rot.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SETTINGS VIEW ================= -->
+        <div id="view-settings" class="view-section hidden">
+            <header class="section-header">
+                <h1 data-i18n="nav_settings">Settings Centre</h1>
+                <p>System configuration and calibration</p>
+            </header>
+
+            <div class="settings-grid-large">
+                
+                <!-- Theme & Core -->
+                <div class="settings-col">
+                    <div class="glass-card settings-module">
+                        <h3><i class="fa-solid fa-palette"></i> Theme Settings</h3>
+                        <div class="setting-item flex-between">
+                            <span>System Appearance</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="theme-toggle">
+                                <span class="slider round"><i class="fa-solid fa-moon icon-dark"></i><i class="fa-solid fa-sun icon-light"></i></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="glass-card settings-module mt-4">
+                        <h3><i class="fa-solid fa-network-wired"></i> ESP32 Connection</h3>
+                        <div class="setting-item">
+                            <label>ESP32 IP Address</label>
+                            <input type="text" id="esp-ip" class="glass-input full-width" placeholder="e.g. 10.54.94.210">
+                        </div>
+                        <div class="setting-item">
+                            <button id="btn-save-ip" class="action-btn full-width mb-3"><i class="fa-solid fa-save"></i> Save IP Locally</button>
+                            <button id="btn-retry-conn" class="action-btn full-width" style="background: rgba(56, 189, 248, 0.1); border-color: var(--accent-blue); color: var(--accent-blue);"><i class="fa-solid fa-rotate-right"></i> Retry Connection</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts & Storage -->
+                <div class="settings-col">
+                    <div class="glass-card settings-module">
+                        <h3><i class="fa-solid fa-bell"></i> Alert Settings</h3>
+                        <div class="setting-item">
+                            <label>Max Temperature Threshold (°C)</label>
+                            <input type="number" id="temp-threshold" class="glass-input full-width" value="35">
+                        </div>
+                        <div class="setting-item">
+                            <label>Max Gas Threshold (PPM)</label>
+                            <input type="number" class="glass-input full-width" value="300">
+                        </div>
+                        <div class="setting-item flex-between mt-3">
+                            <span>Auto-Response System</span>
+                            <label class="toggle-switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card settings-module mt-4">
+                        <h3><i class="fa-solid fa-sd-card"></i> Storage Settings</h3>
+                        <div class="setting-item flex-between">
+                            <span>Auto-Delete Logs (older than 30d)</span>
+                            <label class="toggle-switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                        </div>
+                        <button class="action-btn mt-3 full-width"><i class="fa-solid fa-download"></i> Export Data CSV</button>
+                    </div>
+                </div>
+
+                <!-- System Info -->
+                <div class="settings-col">
+                    <div class="glass-card settings-module h-100">
+                        <h3><i class="fa-solid fa-server"></i> System Information</h3>
+                        <ul class="sys-info-list mb-4">
+                            <li><span>Device Status:</span> <strong id="sys-device-status" class="text-neon">Waiting</strong></li>
+                            <li><span>Firmware Ver:</span> <strong>ESP32-Dashboard v1.0</strong></li>
+                        </ul>
+                        <div class="setting-item" style="flex: 1; display: flex; flex-direction: column;">
+                            <label><i class="fa-solid fa-list-check"></i> Live System Logs</label>
+                            <div id="settings-log-container" class="history-timeline" style="margin-top: 10px; max-height: 250px; overflow-y: auto; padding-right: 10px;">
+                                <!-- Logs will be injected here -->
+                            </div>
+                        </div>
+                        <button class="save-master-btn mt-4"><i class="fa-solid fa-check-double"></i> Apply All Settings</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
